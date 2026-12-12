@@ -91,6 +91,7 @@ async def run_part1_google_adk(langfuse) -> None:
     if not (trace_name and tags and metadata):
         todo_missing("TODO 4")
 
+    # Keep the OTel context active across ADK's async event stream.
     with propagate_attributes(trace_name=trace_name, tags=tags, metadata=metadata):
         async for event in runner.run_async(user_id=USER_ID, session_id=SESSION_ID_2, new_message=user_msg):
             if event.is_final_response():
