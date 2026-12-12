@@ -71,7 +71,7 @@
 - Score tăng 28.34 điểm phần trăm; p95 tăng 4.93% (ratio 1.0493, dưới 1.3); cost tăng 31.25% (ratio 1.3125, dưới 2.0).
 - Traced release `paused`: `rel-40aefd88c3`; coverage 80% ở baseline và candidate, dưới ngưỡng 90%. Evidence: `submission/reports/rel-40aefd88c3-{baseline,candidate,gate}.json`.
 - Traced release `promoted`: `rel-a6fad313a4`; gate PASS. Evidence: `submission/reports/rel-a6fad313a4-{baseline,candidate,gate}.json`.
-- PR v2: [#1 — Day26: implement release gate lab](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/1); check `eval-gate` đang chờ workflow được kích hoạt lại.
+- PR v2: [#1 — Day26: implement release gate lab](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/1); check `eval-gate` xanh. Ảnh: `../../submission/evidence/cp4-pr-green.png`.
 - So sánh cùng ticket T002: v1 trace `a9d6e17c5fa6a5eafe001e72b6625a24` dự đoán P3 sai; v2 trace `a16ccc950ee5fff371d0f6573e34b7d2` dự đoán P2 đúng.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
