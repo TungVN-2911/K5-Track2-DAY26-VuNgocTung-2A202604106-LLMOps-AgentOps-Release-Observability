@@ -1,12 +1,12 @@
 # Báo cáo cá nhân · Day26 Release gate — VuNgocTung-2A202604106
 
-> Số liệu trong báo cáo lấy từ các report do CLI sinh ra. Ảnh Langfuse và ảnh PR/Actions cần được bổ sung trước khi nộp.
+> Số liệu trong báo cáo lấy từ các report do CLI sinh ra; ảnh minh chứng được lưu trong `submission/evidence/`.
 
 ## 1. Thông tin
 
 - Họ tên: Vu Ngoc Tung
 - MSSV: 2A202604106
-- Email: bổ sung trước khi nộp
+- Email: vungoctung098@gmail.com
 - Link repository: https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability
 - Dataset version (main): `ds-5d9db1d311`
 - Dataset version (peak): `ds-2c2470e235`
@@ -18,7 +18,7 @@
 - Example 2 — named trace `hello-agent-request`: [trace `fdd31a664cdb6929b59aea958b17beaf`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/fdd31a664cdb6929b59aea958b17beaf); code gắn tags `google-adk`, `cookbook` và metadata `example=named-trace`.
 - Example 3 — pipeline `researcher -> writer`: [trace `26b347cb3b5b6ab424e0883f8e2addc7`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/26b347cb3b5b6ab424e0883f8e2addc7); trace có span riêng cho researcher và writer.
 - Example 4 — score phản hồi: [trace `1dab969b790be69f457ae608a95dde72`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/1dab969b790be69f457ae608a95dde72); score `user-feedback=1`, kiểu NUMERIC, comment `The answer was helpful.`
-- Ảnh Langfuse chưa lưu vào repo; chụp và thêm lần lượt `cp1-trace-example1.png`, `cp1-trace-named.png`, `cp1-trace-pipeline.png`, `cp1-trace-score.png` vào `submission/evidence/`.
+- Ảnh minh chứng: [Example 1 — tool span](../../submission/evidence/cp1-trace-example1.png), [Example 2 — tên, tags và metadata](../../submission/evidence/cp1-trace-named.png), [Example 3 — pipeline spans](../../submission/evidence/cp1-trace-pipeline.png), [Example 4 — score](../../submission/evidence/cp1-trace-score.png).
 - Vì sao Example 2 dùng `run_async()`: giữ OTel context qua quá trình chạy bất đồng bộ của ADK, để `propagate_attributes` gắn trace name, tags và metadata đúng vào trace.
 
 ## 3. CP2 — Release unit và baseline
@@ -43,7 +43,7 @@
 - Field yếu nhất là `priority` (40.0%). Hai ví dụ:
   - T002: [trace `a9d6e17c5fa6a5eafe001e72b6625a24`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/a9d6e17c5fa6a5eafe001e72b6625a24); output P3, gold P2.
   - T003: [trace `a6975ac1189f6ce5db95345e5c85c412`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/a6975ac1189f6ce5db95345e5c85c412); output P3, gold P1.
-- Ảnh lọc Langfuse theo version v1: `submission/evidence/cp2-langfuse-filter-v1.png` (cần chụp trước khi nộp).
+- Ảnh lọc Langfuse theo version v1: [cp2-langfuse-filter-v1.png](../../submission/evidence/cp2-langfuse-filter-v1.png).
 - Nếu sửa file v1 sau khi đăng ký, digest của file sẽ khác digest trong registry; CLI từ chối eval version đó. Đây là hành vi đúng vì version phải đại diện cho cấu hình bất biến, có thể kiểm toán và rollback chính xác.
 
 ## 4. CP3 — Eval gate
@@ -72,8 +72,8 @@
 - Score tăng 28.34 điểm phần trăm; p95 tăng 4.93% (ratio 1.0493, dưới 1.3); cost tăng 31.25% (ratio 1.3125, dưới 2.0).
 - Traced release `paused`: `rel-40aefd88c3`; coverage 80% ở baseline và candidate, dưới ngưỡng 90%. Evidence: `submission/reports/rel-40aefd88c3-{baseline,candidate,gate}.json`.
 - Traced release `promoted`: `rel-a6fad313a4`; gate PASS. Evidence: `submission/reports/rel-a6fad313a4-{baseline,candidate,gate}.json`.
-- PR v2: [#1 — Day26: implement release gate lab](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/1); check `eval-gate` xanh. Ảnh: `../../submission/evidence/cp4-pr-green.png`.
-- So sánh cùng ticket T002: v1 [trace `a9d6e17c5fa6a5eafe001e72b6625a24`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/a9d6e17c5fa6a5eafe001e72b6625a24) dự đoán P3 sai; v2 [trace `a16ccc950ee5fff371d0f6573e34b7d2`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/a16ccc950ee5fff371d0f6573e34b7d2) dự đoán P2 đúng. Ảnh so sánh: `submission/evidence/cp4-trace-v1-vs-v2.png` (cần chụp).
+- PR v2: [#1 — Day26: implement release gate lab](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/1); check `eval-gate` xanh. Ảnh: [cp4-pr-green.png](../../submission/evidence/cp4-pr-green.png).
+- So sánh cùng ticket T002: v1 [trace `a9d6e17c5fa6a5eafe001e72b6625a24`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/a9d6e17c5fa6a5eafe001e72b6625a24) dự đoán P3 sai; v2 [trace `a16ccc950ee5fff371d0f6573e34b7d2`](https://cloud.langfuse.com/project/cmxk494t0044ead0jdk0qs0e6/traces/a16ccc950ee5fff371d0f6573e34b7d2) dự đoán P2 đúng. Ảnh so sánh: [cp4-trace-v1-vs-v2.png](../../submission/evidence/cp4-trace-v1-vs-v2.png).
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -91,8 +91,8 @@
 - Override dùng reason khẩn cấp có ghi rõ theo dõi và rollback, ticket `INC-20261212-02`. Override nên giới hạn theo role, lý do, ticket, thời hạn và hậu kiểm.
 - Rollback: `python src/run.py rollback --to-version 2 --reason "..." --ticket INC-20261212-02`. Audit ghi override lúc 15:11:26 và rollback lúc 15:11:34; thao tác chỉ dời nhãn về version đã đăng ký, không cần build/deploy lại code.
 - Phòng ngừa: kiểm tra tương thích tool schema với backend (`order_id`), giữ contract test cho tool, và chặn release nếu tool error vượt ngưỡng.
-- PR hotfix: [#2 — reject personalized hotfix regression](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/2); check `eval-gate` đỏ như kỳ vọng, không merge. Ảnh: `../../submission/evidence/cp5-pr-red.png`.
-- Ảnh hai trace hotfix: `submission/evidence/cp5-trace-hotfix-1.png` và `submission/evidence/cp5-trace-hotfix-2.png` (cần chụp).
+- PR hotfix: [#2 — reject personalized hotfix regression](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/2); check `eval-gate` đỏ như kỳ vọng, không merge. Ảnh: [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png).
+- Ảnh hai trace hotfix: [T002 — tool error](../../submission/evidence/cp5-trace-hotfix-1.png) và [T003 — tool error](../../submission/evidence/cp5-trace-hotfix-2.png).
 - Production cuối: v2, digest `sha256:c45fb9de7bc44b38`.
 
 ## 7. Bonus
@@ -104,12 +104,12 @@
 
 - Langfuse ban đầu trả 403 do API key thiếu `project:read`; cập nhật key đúng project/quyền thì xác thực và gửi trace thành công.
 - Langfuse Cloud đã gỡ endpoint đọc trace API v3 từ 2026-11-16; dùng endpoint observations v2 để tra thông tin trace.
-- Các ảnh Langfuse và GitHub Actions chưa được thêm vào `submission/evidence/`.
+- Ảnh minh chứng cho CP1, CP2, CP4 và CP5 đã được lưu trong `submission/evidence/`; các trace ID tương ứng được ghi ở từng checkpoint.
 
 ## 9. Tự đánh giá
 
 - Test: `python -m pytest -q` — 13 passed.
-- Điểm tự chấm C1–C6: hoàn thiện sau khi bổ sung ảnh trace, link/ảnh PR và thông tin email.
+- Điểm tự chấm C1–C6: C1–C5 có code, kết quả chạy và ảnh minh chứng; C6 có báo cáo, evidence và thông tin liên hệ. PR hotfix giữ mở, không merge theo yêu cầu lab.
 - Điều học được nhiều nhất: release phải gắn với bundle digest bất biến; promotion và rollback là thao tác có audit trên registry, còn gate cần phân biệt thiếu bằng chứng với regression thực sự.
 
 ## 10. Tài liệu tham khảo
