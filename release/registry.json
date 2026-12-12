@@ -1,0 +1,93 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T07:45:02+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 2,
+      "digest": "sha256:c45fb9de7bc44b38",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Làm rõ luật P1/P2/P3 và escalation để cải thiện độ chính xác phân loại",
+      "created_at": "2026-12-12T07:45:44+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:380799e7a28f253c",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T07:45:55+00:00",
+      "langfuse_version": null
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T07:45:02+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T07:45:45+00:00",
+      "reason": "promoted: rel-8d46fa3948"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T07:45:55+00:00",
+      "reason": "override-promoted: Urgent production check requested by operations; temporary override pending immediate monitoring (INC-20261212-01)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T07:45:56+00:00",
+      "reason": "rollback: Hotfix tool schema caused lookup failures; restore validated v2 (INC-20261212-01)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 1,
+      "at": "2026-12-12T08:10:48+00:00",
+      "reason": "rollback: Re-run CP4 release evidence with Langfuse tracing enabled (INC-20261212-TRACE)"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:11:07+00:00",
+      "reason": "promoted: rel-a6fad313a4"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:11:26+00:00",
+      "reason": "override-promoted: Operations requested a temporary emergency release; monitoring confirms lookup regression, roll back immediately (INC-20261212-02)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:11:34+00:00",
+      "reason": "rollback: Hotfix renamed required lookup_order parameter and caused 100% tool errors (INC-20261212-02)"
+    }
+  ]
+}
