@@ -71,7 +71,7 @@
 - Score tăng 28.34 điểm phần trăm; p95 tăng 4.93% (ratio 1.0493, dưới 1.3); cost tăng 31.25% (ratio 1.3125, dưới 2.0).
 - Traced release `paused`: `rel-40aefd88c3`; coverage 80% ở baseline và candidate, dưới ngưỡng 90%. Evidence: `submission/reports/rel-40aefd88c3-{baseline,candidate,gate}.json`.
 - Traced release `promoted`: `rel-a6fad313a4`; gate PASS. Evidence: `submission/reports/rel-a6fad313a4-{baseline,candidate,gate}.json`.
-- PR có check `eval-gate` xanh: bổ sung link và ảnh sau khi hoàn tất PR.
+- PR v2: [#1 — Day26: implement release gate lab](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/1); check `eval-gate` đang chờ workflow được kích hoạt lại.
 - So sánh cùng ticket T002: v1 trace `a9d6e17c5fa6a5eafe001e72b6625a24` dự đoán P3 sai; v2 trace `a16ccc950ee5fff371d0f6573e34b7d2` dự đoán P2 đúng.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
@@ -90,7 +90,7 @@
 - Override dùng reason khẩn cấp có ghi rõ theo dõi và rollback, ticket `INC-20261212-02`. Override nên giới hạn theo role, lý do, ticket, thời hạn và hậu kiểm.
 - Rollback: `python src/run.py rollback --to-version 2 --reason "..." --ticket INC-20261212-02`. Audit ghi override lúc 15:11:26 và rollback lúc 15:11:34; thao tác chỉ dời nhãn về version đã đăng ký, không cần build/deploy lại code.
 - Phòng ngừa: kiểm tra tương thích tool schema với backend (`order_id`), giữ contract test cho tool, và chặn release nếu tool error vượt ngưỡng.
-- PR có check `eval-gate` đỏ: bổ sung link và ảnh sau khi hoàn tất PR.
+- PR hotfix: [#2 — reject personalized hotfix regression](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/2); không merge.
 - Production cuối: v2, digest `sha256:c45fb9de7bc44b38`.
 
 ## 7. Bonus
