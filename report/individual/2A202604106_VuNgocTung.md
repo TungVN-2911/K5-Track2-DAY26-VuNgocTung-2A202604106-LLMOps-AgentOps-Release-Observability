@@ -90,7 +90,7 @@
 - Override dùng reason khẩn cấp có ghi rõ theo dõi và rollback, ticket `INC-20261212-02`. Override nên giới hạn theo role, lý do, ticket, thời hạn và hậu kiểm.
 - Rollback: `python src/run.py rollback --to-version 2 --reason "..." --ticket INC-20261212-02`. Audit ghi override lúc 15:11:26 và rollback lúc 15:11:34; thao tác chỉ dời nhãn về version đã đăng ký, không cần build/deploy lại code.
 - Phòng ngừa: kiểm tra tương thích tool schema với backend (`order_id`), giữ contract test cho tool, và chặn release nếu tool error vượt ngưỡng.
-- PR hotfix: [#2 — reject personalized hotfix regression](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/2); không merge.
+- PR hotfix: [#2 — reject personalized hotfix regression](https://github.com/TungVN-2911/K5-Track2-DAY26-VuNgocTung-2A202604106-LLMOps-AgentOps-Release-Observability/pull/2); check `eval-gate` đỏ như kỳ vọng, không merge. Ảnh: `../../submission/evidence/cp5-pr-red.png`.
 - Production cuối: v2, digest `sha256:c45fb9de7bc44b38`.
 
 ## 7. Bonus
